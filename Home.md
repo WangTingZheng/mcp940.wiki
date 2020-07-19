@@ -1,4 +1,4 @@
 - minecraft
   - world
-    - [ChunkPrimer](./doc/minecraft/world/ChunkPrimer)
+    - [ChunkPrimer](./ChunkPrimer)
     - ExtendedBlockStorage
