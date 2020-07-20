@@ -30,7 +30,7 @@ x·4096|z·256|y
 
 按照目前资料的说法，Minecraft中一 个section由16x16x16个方块(block) 组成，-一个chunk由1 6个section垂直堆叠而成，也就是说，这个chunk是一个长宽高分别是16,16,16x16的长方体,也就是它的底面是16*1 6=256个方块，侧边是16×16×16=4096个方块,这与我们的代码的逻辑相同。-个chunk的样子大概就长这样:
 
-![chunk](![chunk](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/worldchunk.jpg)
+![chunk](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/world/chunk.jpg)
 
 所以这个函数的作用应当是，输入一个方块在一个chunk中的坐标，返回这个方块在这个chunk中的排序，可以看作是这个方块在整个chunk中的一一个唯一标识符。
 
