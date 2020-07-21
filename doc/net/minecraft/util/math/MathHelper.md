@@ -37,7 +37,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 
 那么这个函数是如何做到这一点的呢？我们来看看这幅图：
 
-![pic](../../../../../image/net/minecraft/util/math/MathHelper-right-shift.jpg)
+![pic](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/util/math/MathHelper-right-shift.jpg)
 
 我们先明确目标，我们要做的是输入一个任意的值，输出一个2的幂次，输入值的特征我们找不到，但是输出值的特征很明显，那就是把它化成二进制，整个字段就只有一个1，就像：
 
