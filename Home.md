@@ -2,3 +2,6 @@
   - world
     - [ChunkPrimer](./ChunkPrimer)
     - ExtendedBlockStorage
+  - util
+    - math
+      - [MathHelper](./MathHelper)
