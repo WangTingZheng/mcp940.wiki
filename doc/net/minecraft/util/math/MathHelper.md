@@ -35,7 +35,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 }
 ```
 
-那么这个函数是如何做到这一点的呢？我们来看看这幅图：
+那么这个函数是如何做到这一点的呢？一篇叫关于位运算和一个求最小2次幂的算法[^ 1]的博客讲到了这个问题。我们来看看这幅图：
 
 ![pic](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/util/math/MathHelper-right-shift.jpg)
 
@@ -59,7 +59,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 
 1在第4位，那么4-1就刚好是log2(8)的结果，这个很好理解，如果i为1的位置的话，value=2^(i-1)，那么log2(value)=log2(2^(i-1))=i-1
 
-所以问题就转化为了如何在一个二进制中找到1的位置，在论文Using de Bruijn Sequences to index a 1 in a Computer Word[^ 1]中，作者们讨论了这个问题，他们提供了两种方法：
+所以问题就转化为了如何在一个二进制中找到1的位置，在论文Using de Bruijn Sequences to index a 1 in a Computer Word[^ 2]中，作者们讨论了这个问题，他们提供了两种方法：
 
 - 相反数相与法
 - De Bruijn法
@@ -80,7 +80,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 
 emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这样就能通过一次这样的操作后取得一位（最低的一位）1，减去它后再进行一次操作，又能拿到下一个1。
 
-我们来看看De Bruijn法。说这个方法之前，我们先来聊聊啥是De Bruijn序列，De Bruijn B(n,k)序列是指一个由n进制组成的序列，把它每k位分一组，然后不断循环左移（右移）这个序列，单人第一位（最后一位）补到最后一位（第一位）它是一个闭环的，不管你循环多少遍，序列里的组的类型不多不少，都是它们k个，只是位置发生了改变。
+我们来看看De Bruijn法。说这个方法之前，我们先来聊聊啥是De Bruijn序列，De Bruijn B(n,k)序列是指一个由n进制组成的序列，把它每k位分一组，然后不断循环左移（右移）这个序列，单人第一位（最后一位）补到最后一位（第一位）它是一个闭环的，不管你循环多少遍，序列里的组的类型不多不少，都是它们k个，只是位置发生了改变。在一篇叫神奇的德布鲁因序列[^3]的博客里详尽地介绍了它。
 
 我们举一个B(2,3):
 
@@ -89,5 +89,6 @@ emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这
 右移一位 -> 10001110 -> 100,000,001, 011, 111, 110, 101, 010
 ```
 
-[^1]: [Using de Bruijn Sequences to index a 1 in a Computer Word](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
-
+[^ 1]: [关于位运算和一个求最小2次幂的算法](https://my.oschina.net/617669559/blog/3043957)
+[^ 2]: [Using de Bruijn Sequences to index a 1 in a Computer Word](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
+[^3]:  [神奇的德布鲁因序列](https://halfrost.com/go_s2_de_bruijn/)
