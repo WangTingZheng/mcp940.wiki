@@ -1,5 +1,5 @@
 - 时间：2020-7-21
-- 属性：算法
+- 类别：算法
 - 类：net.minecraft.util.math.MathHelper
 
 ------
@@ -59,7 +59,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 
 1在第4位，那么4-1就刚好是log2(8)的结果，这个很好理解，如果i为1的位置的话，value=2^(i-1)，那么log2(value)=log2(2^(i-1))=i-1
 
-所以问题就转化为了如何在一个二进制中找到1的位置，在论文Using de Bruijn Sequences to index a 1 in a Computer Word中，作者们讨论了这个问题，他们提供了两种方法：
+所以问题就转化为了如何在一个二进制中找到1的位置，在论文Using de Bruijn Sequences to index a 1 in a Computer Word[^ 1]中，作者们讨论了这个问题，他们提供了两种方法：
 
 - 相反数相与法
 - De Bruijn法
@@ -88,4 +88,6 @@ emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这
 00011101-> 000, 001, 011, 111, 110, 101, 010, 100
 右移一位 -> 10001110 -> 100,000,001, 011, 111, 110, 101, 010
 ```
+
+[^1]: [Using de Bruijn Sequences to index a 1 in a Computer Word](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
 
