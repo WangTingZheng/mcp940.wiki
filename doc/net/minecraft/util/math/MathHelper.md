@@ -35,7 +35,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 }
 ```
 
-那么这个函数是如何做到这一点的呢？一篇叫关于位运算和一个求最小2次幂的算法[^ 1]的博客讲到了这个问题。我们来看看这幅图：
+那么这个函数是如何做到这一点的呢？一篇叫关于位运算和一个求最小2次幂的算法 [^ 1] 的博客讲到了这个问题。我们来看看这幅图：
 
 ![pic](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/util/math/MathHelper-right-shift.jpg)
 
