@@ -89,8 +89,8 @@ emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这
 右移一位 -> 10001110 -> 100,000,001, 011, 111, 110, 101, 010
 ```
 
-[^ 1]: [关于位运算和一个求最小2次幂的算法](https://my.oschina.net/617669559/blog/3043957)
+[^ 1]: [ 关于位运算和一个求最小2次幂的算法 ](https://my.oschina.net/617669559/blog/3043957)
 
-[^ 2]: [Using de Bruijn Sequences to index a 1 in a Computer Word](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
+[^ 2]: [ Using de Bruijn Sequences to index a 1 in a Computer Word ](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
 
-[^ 3]:  [ 神奇的德布鲁因序列](https://halfrost.com/go_s2_de_bruijn/)
+[^ 3]: [ 神奇的德布鲁因序列](https://halfrost.com/go_s2_de_bruijn/)
