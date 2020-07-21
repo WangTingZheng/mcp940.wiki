@@ -80,7 +80,7 @@ public static int smallestEncompassingPowerOfTwo(int value)
 
 emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这样就能通过一次这样的操作后取得一位（最低的一位）1，减去它后再进行一次操作，又能拿到下一个1。
 
-我们来看看De Bruijn法。说这个方法之前，我们先来聊聊啥是De Bruijn序列，De Bruijn B(n,k)序列是指一个由n进制组成的序列，把它每k位分一组，然后不断循环左移（右移）这个序列，单人第一位（最后一位）补到最后一位（第一位）它是一个闭环的，不管你循环多少遍，序列里的组的类型不多不少，都是它们k个，只是位置发生了改变。在一篇叫神奇的德布鲁因序列[^3]的博客里详尽地介绍了它。
+我们来看看De Bruijn法。说这个方法之前，我们先来聊聊啥是De Bruijn序列，De Bruijn B(n,k)序列是指一个由n进制组成的序列，把它每k位分一组，然后不断循环左移（右移）这个序列，单人第一位（最后一位）补到最后一位（第一位）它是一个闭环的，不管你循环多少遍，序列里的组的类型不多不少，都是它们k个，只是位置发生了改变。在一篇叫神奇的德布鲁因序列[^ 3]的博客里详尽地介绍了它。
 
 我们举一个B(2,3):
 
@@ -93,4 +93,4 @@ emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这
 
 [^ 2]: [Using de Bruijn Sequences to index a 1 in a Computer Word](https://github.com/WangTingZheng/mcp940/wiki/paper/Using-de-Bruijn-Sequences-to-index-a-1-in-a-computer-word.pdf)
 
-[^3]:  [ 神奇的德布鲁因序列](https://halfrost.com/go_s2_de_bruijn/)
+[^ 3]:  [ 神奇的德布鲁因序列](https://halfrost.com/go_s2_de_bruijn/)
