@@ -104,7 +104,7 @@ emmm，似乎不太管用，如果输入值里有多个1也许会好一点，这
 
 所以我们只需要将移动后的结果的前三位取出来，拿到这张表一查询，就能知道移动了多少位。由这种类似的原理，我们可以使用De Bruijn 来找到1的位置，只需要把要求的值输入这个公式：
 
-![hx](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/util/math/hx.png)
+![x](https://github.com/WangTingZheng/mcp940/wiki/image/net/minecraft/util/math/hx.png)
 
 这里的n代表De Bruijn序列的长度。lgn刚好是序列每一组的位数，由于x是一个2次幂，所以De Bruijn序列乘以它就相当于左移一定的位数，这个位数刚好是lgx，x乘完De Bruijn序列后，如果这个>>不是闭环右移的话，也就是说，左边空缺的用0来替代的话，右移n-lgn的结果就是拿到乘完后的前lgn位，拿到它后就可以直接代入表中，求得移动位数了，这种方法从头到尾都是左移右移，这是一种很底层的操作，效率很高，所以这种方法的效率还不错。
 
