@@ -24,8 +24,9 @@
 Minecraft非常庞大，我们需要有一些工具帮助我们阅读、执行、测试、注释Minecraft的源码，我们使用业界领先的Java IDE—— Intellij IDEA来完成这些任务，除此之外，我们使用typora作为我们的主力markdown编辑器，用来编写源码阅读文档。
 
 - Java IDE：[IntelliJ IDEA: The Java IDE for Professional Developers by JetBrains](https://www.jetbrains.com/idea/)
-
 - markdown编辑器：[Typora](https://typora.io/)
+- SSR客户端：[SSTap](https://github.com/mayunbaba2/SSTap-beta-setup)
+- SSR云服务商：[cordcloud](https://cordcloud.site/)
 
 ## 目标
 
