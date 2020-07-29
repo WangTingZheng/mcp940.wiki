@@ -4,5 +4,5 @@
 - [阅读源码八原则](./阅读源码八原则)
 - [学习如何学习](./学习如何学习)
 - Minecraft源代码
-  - [world](./world-CN)
-  - [util](./util-CN)
+  - [world](./world包)
+  - [util](./util包)
