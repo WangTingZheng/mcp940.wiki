@@ -11,6 +11,8 @@
 
 - [从编程的角度来看，Minecraft 是怎么样设计的？ - 王远的回答 - 知乎]( https://www.zhihu.com/question/24459078/answer/133609241)
 - [ProcedualGeneration - 拳四郎的博客 - CSDN](https://blog.csdn.net/qp120291570/category_6203791.html)
+- [白玉楼之梦 - szszss' blog](http://blog.hakugyokurou.net/)
+- [Minecraft Modding](https://greyminecraftcoder.blogspot.com/)
 
 ## 视频
 
