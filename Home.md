@@ -8,3 +8,6 @@
 - [Minecraft源代码](https://github.com/WangTingZheng/mcp940)
   - [world](./world包)
   - [util](./util包)
+- 专题知识整理
+  - 地形生成
+  - 数学算法
