@@ -108,11 +108,11 @@ public boolean unloadQueued;
   - 数据结构：Map<BlockPos, TileEntity>
   - 含义：平铺实体，比如说宝箱
   - 用途：储存Chunk中的平铺实体
--  entityLists
-   - 父类：Entity
-   - 数据结构：16长度的ClassInheritanceMultiMap数组
-   - 含义：实体列表，比如说一些mob（怪物）
-   - 用途：储存Chunk中的实体
+- entityLists
+  - 父类：Entity
+  - 数据结构：16长度的ClassInheritanceMultiMap数组
+  - 含义：实体列表，比如说一些mob（怪物）
+  - 用途：储存Chunk中的实体
 - isTerrainPopulated
   - 父类：boolean
   - 数据结构：普通变量
@@ -168,3 +168,8 @@ public boolean unloadQueued;
   - 数据结构：普通变量
   - 含义：标识本Chunk是否在卸载队列中
   - 用途：卸载Chunk时作为判断依据
+
+## 方法
+
+### get
+
