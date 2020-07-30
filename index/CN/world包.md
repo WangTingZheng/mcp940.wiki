@@ -1,2 +1,4 @@
+- storage
+  - ExtendedBlockStorage
+- [Chunk](./Chunk)
 - [ChunkPrimer](./ChunkPrimer)
-- ExtendedBlockStorage
