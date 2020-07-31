@@ -173,3 +173,214 @@ public boolean unloadQueued;
 
 ### get
 
+```java
+public Biome getBiome(BlockPos pos, BiomeProvider provider)
+public byte[] getBiomeArray()
+public int getBlockLightOpacity(BlockPos pos)
+private int getBlockLightOpacity(int x, int y, int z)
+```
+#### getBiome
+```java
+/**
+* 取本Chunk中的某一个方块上的生物，如果无效，就返回BiomeProvider中的生物
+* @param pos 本Chunk中的某一个方块的坐标对象
+* @param provider 如果获取失败，应当放回的默认生物值
+* @return 从Chunk获得的生物对象
+*/
+public Biome getBiome(BlockPos pos, BiomeProvider provider)
+{
+    int i = pos.getX() & 15; //获取方块的x坐标，与上15，使之在一个chunk内
+    int j = pos.getZ() & 15; //获取方块的z坐标，与上15，使之在一个chunk内
+    int k = this.blockBiomeArray[j << 4 | i] & 255; //获取一个点的生物群系id
+
+    if (k == 255) //
+    {
+        Biome biome = provider.getBiome(pos, Biomes.PLAINS);  //从坐标里获得生物群系，默认群系为平原
+        k = Biome.getIdForBiome(biome); //获得生物群系id
+        this.blockBiomeArray[j << 4 | i] = (byte)(k & 255); //重新赋值生物群系id
+    }
+
+    Biome biome1 = Biome.getBiome(k); //获得生物群系
+    return biome1 == null ? Biomes.PLAINS : biome1; //返回生物群系，如果是空，返回默认的平原
+}
+```
+
+首先通过`pos`对象中获得方块的x轴和z轴坐标，`&15`是因为传进来的位置是全地图的坐标，而我们是通过某个Chunk获取的，所以x轴和z轴的坐标不能超过15，所以要这么做。获得x轴和z轴坐标后，通过`j << 4 | i	`来获得这个方块在底面的序号，因为一个Chunk的16×16的列的生物id数据是存放在一个256长度的数组里的，所以要把二维的坐标转化为一维的序号。通过`blockBiomeArray`这个数组，获得了传入方块所在列的生物群系id。
+
+在Chunk的构造函数中，初始化`blockBiomeArray`数组的时候，赋的初值就是`(byte)-1`，而上面为了获得生物群系id的时候，通过了`& 255`来转化为int类型了，-1结果这个处理后，也就是：
+
+```java
+(byte) -1 & 255
+```
+
+结果是255，所以如果`k`的值是255的话，说明生物群系id只结果初始化，没有有意义的值，所以不能直接返回Chunk提供的生物群系，所以需要从`BiomeProvider`对象中获得生物群系。
+
+先从provider中通过getBiome函数传入方块位置对象pos，同时传入一个默认生物群系：平原，出现问题无法获得时，返回平原生物群系，获得生物群系对象后通过`getIdForBiome`函数转化为生物群系id，再传入`blockBiomeArray`数组进行更新，这样就能获得准确的生物群系对象。
+
+更新完准确的生物群系id后，就可以正常获取了，首先通过id得到生物群系对象，再返回，当对象是空的时候，返回默认的生物群系：平原。
+
+#### getBiomeArray
+
+```java
+/**
+ * Returns an array containing a 16x16 mapping on the X/Z of block positions in this Chunk to biome IDs.
+ * 返回Chunk中保存的16*16列的生物群系id数组
+ * @return
+ */
+public byte[] getBiomeArray()
+{
+    return this.blockBiomeArray;
+}
+```
+
+其实就是一个普通的get函数，没什么好讲的。
+
+#### getBlockLightOpacity
+
+```java
+/**
+ * 返回特定坐标的方块的不透明度
+ * @param pos 方块坐标对象
+ * @return 方块不透明度
+*/
+public int getBlockLightOpacity(BlockPos pos)
+{
+    return this.getBlockState(pos).getLightOpacity(); //通过位置获得所在方块的方块状态对象，再从这里获得方块不透明度
+}
+```
+
+方块光线不透明度封装在方块状态类里，而方块状态对象通过本类中`getBlockState`函数来获取。
+
+#### getBlockLightOpacity
+
+```java
+/**
+ * 返回特定坐标的方块的不透明度
+ * @param x x坐标值
+ * @param y y坐标值
+ * @param z z坐标值
+ * @return 方块不透明度
+*/
+private int getBlockLightOpacity(int x, int y, int z)
+{
+    return this.getBlockState(x, y, z).getLightOpacity();
+}
+```
+
+与上面的函数类似，只不过传入方块的位置参数不同，上一个是传入封装好的位置对象，这一个是直接传入方块的三维坐标。
+
+#### getBlockState
+
+```java
+/**
+ * 返回地图中特定坐标的方块对象
+ * @param x x坐标值
+ * @param y y坐标值
+ * @param z z坐标值
+ * @return IBlockState对象
+*/
+public IBlockState getBlockState(final int x, final int y, final int z)
+{
+    if (this.world.getWorldType() == WorldType.DEBUG_ALL_BLOCK_STATES) //如果世界的类型是调试模式
+    {
+        IBlockState iblockstate = null;
+
+        if (y == 60) //debug模式中的障碍层
+        {
+            iblockstate = Blocks.BARRIER.getDefaultState(); //这一层全是障碍方块，直接返回障碍方块
+        }
+
+        if (y == 70) //debug的展示层
+        {
+            iblockstate = ChunkGeneratorDebug.getBlockStateFor(x, z);  //从debug模式获取展示的方块
+        }
+
+        return iblockstate == null ? Blocks.AIR.getDefaultState() : iblockstate; //空方块以空气方块填充
+    }
+    else //如果不是debug模式
+    {
+        try
+        {   //如果在基岩上面而且方块所在section的id小于本区块的section的数目，也就是16
+            if (y >= 0 && y >> 4 < this.storageArrays.length) 
+            {
+                ExtendedBlockStorage extendedblockstorage = this.storageArrays[y >> 4]; //获取方块所在section
+
+                if (extendedblockstorage != NULL_BLOCK_STORAGE)
+                {
+                    return extendedblockstorage.get(x & 15, y & 15, z & 15); //获取坐标所指向的方块对象
+                }
+            }
+
+            return Blocks.AIR.getDefaultState(); //如果找不到，返回默认值空气
+        }
+        catch (Throwable throwable)
+        {
+            CrashReport crashreport = CrashReport.makeCrashReport(throwable, "Getting block state");
+            CrashReportCategory crashreportcategory = crashreport.makeCategory("Block being got");
+            crashreportcategory.addDetail("Location", new ICrashReportDetail<String>()
+            {
+            	public String call() throws Exception
+                {
+                	return CrashReportCategory.getCoordinateInfo(x, y, z);
+                 }
+            });
+            throw new ReportedException(crashreport);
+        }
+    }
+}
+```
+
+如果这个世界是debug模式的话，执行下面的代码，所谓debug模式，就是把本版本的所有物品平铺在一层上，供开发者调试，它只有两层，一层是y=60的障碍层，是为了阻止玩家往下移动，还有一层是y=70的物品展示层，平铺着所有的物品，每个物品与其它物品之间有空气隔离。debug模式实图如下：
+
+![debug](B:\Project\doc\mcp940.wiki\image\net\minecraft\world\debug.png)
+
+```java
+IBlockState iblockstate = null;
+
+if (y == 60) //debug模式中的障碍层
+{
+    iblockstate = Blocks.BARRIER.getDefaultState(); //这一层全是障碍方块，直接返回障碍方块
+}
+
+if (y == 70) //debug的展示层
+{
+    iblockstate = ChunkGeneratorDebug.getBlockStateFor(x, z);  //从debug模式获取展示的方块
+}
+
+return iblockstate == null ? Blocks.AIR.getDefaultState() : iblockstate; //空方块以空气方块填充
+```
+
+当传入的方块的y轴坐标等于60时，说明取得是障碍层，那就直接把障碍方块的默认的状态赋值给方块状态对象。当y轴坐标等于70时，说明是展示层，那就使用`ChunkGeneratorDebug`类中的`getBlockStateFor`方法获得对应位置的方块对象。最后还得处理好空指针的问题，当传入的y轴既不是60也不是70的话，iblockstate是空的，就应该返回空气方块的默认状态。
+
+如果不是debug模式的话，执行下面的代码：
+
+```java
+try
+{   //如果在基岩上面而且方块所在section的id小于本区块的section的数目，也就是16
+    if (y >= 0 && y >> 4 < this.storageArrays.length) 
+    {
+        ExtendedBlockStorage extendedblockstorage = this.storageArrays[y >> 4]; //获取方块所在section
+
+        if (extendedblockstorage != NULL_BLOCK_STORAGE)
+        {
+            return extendedblockstorage.get(x & 15, y & 15, z & 15); //获取坐标所指向的方块对象
+        }
+    }
+    return Blocks.AIR.getDefaultState(); //如果找不到，返回默认值空气
+}
+catch (Throwable throwable)
+{
+    CrashReport crashreport = CrashReport.makeCrashReport(throwable, "Getting block state");
+    CrashReportCategory crashreportcategory = crashreport.makeCategory("Block being got");
+    crashreportcategory.addDetail("Location", new ICrashReportDetail<String>()
+    {
+    	public String call() throws Exception
+        {
+        	return CrashReportCategory.getCoordinateInfo(x, y, z);
+        }
+    });
+    throw new ReportedException(crashreport);
+}
+```
+
+首先来个判断，如果方块的y轴坐标大于等于0且y轴坐标所在Section的id在范围之内，也就是方块的位置不高也不低，处于正常的位置时，先从`storageArrays`获得方块所在的Section，如果Section对象不为空的话，通过`ExtendedBlockStorage`类中的get方法获取方块状态对象，如果不满足条件，就返回空气。
